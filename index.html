@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GheStudios | Официальный сайт</title>
+    <style>
+        /* Основной стиль в стиле твоего NeXus XOS */
+        :root {
+            --primary: #5865f2;
+            --accent: #00d4ff;
+            --bg: #0f111a;
+            --card-bg: #1a1d29;
+            --text: #e1e1e1;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-card {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #8e9297;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .file-info-box {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent);
+            text-align: left;
+        }
+
+        .file-name {
+            display: block;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .file-size {
+            font-size: 12px;
+            color: var(--accent);
+        }
+
+        .dl-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
+        }
+
+        .dl-button:hover {
+            transform: translateY(-2px);
+            background: #4752c4;
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.5);
+        }
+
+        .dl-button.loading {
+            background: #4f545c;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Анимация загрузки (спиннер) */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 12px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 11px;
+            color: #4f545c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="logo">GheStudios</div>
+    <p class="description">
+        Добро пожаловать в лабораторию <b>Ghe!</b><br>
+        Здесь ты найдешь лучшую русификацию, моды и эксклюзивный контент для Brawl Stars. 
+    </p>
+
+    <div class="file-info-box">
+        <span class="file-name">📦 Ghe Brawl (Full Mod)</span>
+        <span class="file-size">Версия: Последняя | Размер: 700.5 MB</span>
+    </div>
+
+    <button id="mainBtn" class="dl-button" onclick="startDownload()">
+        <div id="spinner" class="spinner"></div>
+        <span id="btnText">СКАЧАТЬ ФАЙЛ</span>
+    </button>
+
+    <div class="footer">© 2026 GheStudios</div>
+</div>
+
+<script>
+    function startDownload() {
+        const btn = document.getElementById('mainBtn');
+        const text = document.getElementById('btnText');
+        const spinner = document.getElementById('spinner');
+        
+        // Прямая ссылка на твой Google Drive
+        const fileUrl = "https://drive.google.com/uc?export=download&id=1-t_ado6pr-6S3Yghj4mGvAwXFoMkDvjM";
+
+        // Меняем состояние кнопки
+        btn.classList.add('loading');
+        text.innerText = "ЗАГРУЗКА...";
+        spinner.style.display = "block";
+
+        // Запускаем скачивание через 1 секунду (для эффекта)
+        setTimeout(() => {
+            window.location.href = fileUrl;
+            
+            // Через 5 секунд возвращаем кнопку в норму
+            setTimeout(() => {
+                btn.classList.remove('loading');
+                text.innerText = "СКАЧАТЬ ЕЩЕ РАЗ";
+                spinner.style.display = "none";
+            }, 5000);
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
